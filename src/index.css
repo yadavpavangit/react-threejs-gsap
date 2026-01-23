@@ -21,6 +21,19 @@ body,
     sans-serif;
 }
 
+#canvas-elem::after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  background-image: url(images/background-l.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 section {
   min-height: 100vh;
   position: relative;
@@ -43,6 +56,8 @@ section {
       display: flex;
       gap: 2rem;
       padding-block: 2rem;
+      opacity: 0.3;
+      cursor: pointer;
       transition: all 0.3s linear;
 
       h1 {
@@ -57,6 +72,64 @@ section {
       }
     }
 
-    .title:hover {}
+    .title:hover {
+      opacity: 1;
+    }
   }
+}
+
+main:has(#section-2 .title:hover) #canvas-elem::after {
+  opacity: 0;
+}
+
+.images {
+  img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: all 0.3s linear;
+  }
+}
+
+main:has(#section-2 .title[img-title="tomorrowland"]:hover)
+  .images
+  #tomorrowland {
+  opacity: 1;
+  background-color: rgb(12, 9, 39);
+}
+
+main:has(#section-2 .title[img-title="navy-pier"]:hover) .images #navy-pier {
+  opacity: 1;
+  background-color: rgb(12, 9, 39);
+}
+
+main:has(#section-2 .title[img-title="msi-chicago"]:hover)
+  .images
+  #msi-chicago {
+  opacity: 1;
+  background-color: rgba(5, 0, 51, 0.653);
+}
+
+main:has(#section-2 .title[img-title="phone"]:hover) .images #phone {
+  opacity: 1;
+  background-color: rgba(9, 6, 36, 0.893);
+}
+
+main:has(#section-2 .title[img-title="kikk"]:hover) .images #kikk {
+  opacity: 1;
+  background-color: rgb(27, 15, 134);
+}
+
+main:has(#section-2 .title[img-title="kennedy"]:hover) .images #kennedy {
+  opacity: 1;
+  background-color: rgba(10, 49, 41, 0.438);
+}
+
+main:has(#section-2 .title[img-title="opera"]:hover) .images #opera {
+  opacity: 1;
+  background-color: rgba(129, 9, 23, 0.991);
 }

@@ -5,7 +5,17 @@ import { Canvas } from "@react-three/fiber";
 function App() {
   return (
     <main className="relative">
+      <div className="images fixed h-full w-full top-0 left-0 ">
+        <img id="tomorrowland" src="/images/tommorowland.png" alt="" />
+        <img id="navy-pier" src="/images/navy-pier.png" alt="" />
+        <img id="msi-chicago" src="/images/msi-chicago.png" alt="" />
+        <img id="phone" src="/images/phone.png" alt="" />
+        <img id="kikk" src="/images/kikk.png" alt="" />
+        <img id="kennedy" src="/images/kennedy.png" alt="" />
+        <img id="opera" src="/images/opera.png" alt="" />
+      </div>
       <Canvas
+        id="canvas-elem"
         style={{
           minHeight: "100vh",
           width: "100vw",
@@ -13,9 +23,6 @@ function App() {
           top: 0,
           left: 0,
           zIndex: 1,
-          backgroundImage: "url(/images/background-l.png)",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
         }}
       >
         <Camera />
@@ -78,7 +85,7 @@ function App() {
       </section>
 
       <section id="section-2">
-        <div className="titles flex flex-col pl-44 py-40">
+        <div className="titles flex flex-col pl-44 py-26">
           <div img-title="tomorrowland" className="title">
             <small>2020 - ONGOING</small>
             <h1>Tomorrowland</h1>
@@ -109,7 +116,21 @@ function App() {
           </div>
         </div>
       </section>
-      <section id="section-3"></section>
+      <section id="section-3" className="border border-red-700 py-40">
+        <div className="top">
+          <div className="left">
+            <span>Lorem ipsum dolor sit amet.</span>
+            <div>
+              <p>
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam,
+                asperiores?
+              </p>
+            </div>
+          </div>
+          <div className="right"></div>
+        </div>
+        <div className="bottom"></div>
+      </section>
     </main>
   );
 }
