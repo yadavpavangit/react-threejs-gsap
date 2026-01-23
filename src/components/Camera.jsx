@@ -6,13 +6,16 @@ import {
   useGLTF,
   useTexture,
 } from "@react-three/drei";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 function Dog() {
+  gsap.registerPlugin(useGSAP(), ScrollTrigger);
   const model = useGLTF("/models/dog.drc.glb");
 
   useThree(({ camera, scene, gl }) => {
-    console.log(camera.position);
     camera.position.z = 0.9;
     gl.toneMapping = THREE.ReinhardToneMapping;
     gl.outputColorSpace = THREE.SRGBColorSpace;
@@ -51,6 +54,46 @@ function Dog() {
       child.material = branchMaterial;
     }
   });
+
+  const refModel = useRef(model);
+
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#section-1",
+        endTrigger: "#section-3",
+        start: "top top",
+        end: "bottom bottom",
+        markers: true,
+        scrub: true,
+      },
+    });
+
+    tl.to(refModel.current.scene.position, {
+      z: "-=0.8",
+      y: "+=0.3",
+    })
+      .to(refModel.current.scene.rotation, {
+        x: `+=${Math.PI / 18}`,
+      })
+      .to(
+        refModel.current.scene.rotation,
+        {
+          y: `-=${Math.PI}`,
+        },
+        "third",
+      )
+      .to(
+        refModel.current.scene.position,
+        {
+          x: `-=0.9`,
+          z: "+=0.55",
+          y: "-=0.2",
+        },
+        "third",
+      );
+  }, []);
+
   return (
     <>
       <primitive
