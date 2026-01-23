@@ -16,7 +16,7 @@ function Dog() {
   const model = useGLTF("/models/dog.drc.glb");
 
   useThree(({ camera, scene, gl }) => {
-    camera.position.z = 0.9;
+    camera.position.z = 0.92;
     gl.toneMapping = THREE.ReinhardToneMapping;
     gl.outputColorSpace = THREE.SRGBColorSpace;
   });
@@ -147,17 +147,17 @@ function Dog() {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: "#section-1",
-        endTrigger: "#section-3",
+        endTrigger: "#section-4",
         start: "top top",
         end: "bottom bottom",
-        markers: true,
+        // markers: true,
         scrub: true,
       },
     });
 
     tl.to(refModel.current.scene.position, {
-      z: "-=0.8",
-      y: "+=0.3",
+      z: "-=0.6",
+      y: "+=0.2",
     })
       .to(refModel.current.scene.rotation, {
         x: `+=${Math.PI / 18}`,
@@ -172,8 +172,8 @@ function Dog() {
       .to(
         refModel.current.scene.position,
         {
-          x: `-=0.9`,
-          z: "+=0.55",
+          x: `-=0.89`,
+          z: "+=0.45",
           y: "-=0.2",
         },
         "third",
@@ -206,6 +206,18 @@ function Dog() {
     attachHoverMatcap(`.title[img-title="kikk"]`, mat10);
     attachHoverMatcap(`.title[img-title="kennedy"]`, mat11);
     attachHoverMatcap(`.title[img-title="opera"]`, mat3);
+
+    document.querySelector(".titles").addEventListener("mouseleave", () => {
+      material.current.uMatcap1.value = mat2;
+      gsap.to(material.current.uProgress, {
+        value: 0.0,
+        duration: 0.3,
+        onComplete: () => {
+          material.current.uMatcap2.value = material.current.uMatcap1.value;
+          material.current.uProgress.value = 1;
+        },
+      });
+    });
   });
 
   return (

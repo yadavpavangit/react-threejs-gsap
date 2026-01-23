@@ -85,7 +85,7 @@ function App() {
       </section>
 
       <section id="section-2">
-        <div className="titles flex flex-col pl-44 py-26">
+        <div className="titles flex flex-col pl-36 py-26">
           <div img-title="tomorrowland" className="title">
             <small>2020 - ONGOING</small>
             <h1>Tomorrowland</h1>
@@ -116,20 +116,40 @@ function App() {
           </div>
         </div>
       </section>
-      <section id="section-3" className="border border-red-700 py-40">
-        <div className="top">
-          <div className="left">
-            <span>Lorem ipsum dolor sit amet.</span>
-            <div>
-              <p>
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam,
-                asperiores?
+      <section id="section-3" className="border border-red-700 pt-40 px-36">
+        <div className="top w-full h-112 flex">
+          <div className="left w-full">
+            <span className="uppercase text-sm font-semibold text-gray-400 tracking-widest">
+              This is how we do.
+            </span>
+            <div className="w-68 mt-5 relative">
+              <p className="text-3xl font-bold leading-8 absolute top-0 left-0 -z-10">
+                We're crafting emotional experiences aimed at improving results
               </p>
             </div>
           </div>
-          <div className="right"></div>
         </div>
-        <div className="bottom"></div>
+      </section>
+
+      <section id="section-4" className=" w-full flex">
+        <div className="w-1/2 border border-green-500"></div>
+        <div className="w-1/2 right flex text-gray-300">
+          <div className="w-1/2">
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate
+              consectetur hic asperiores alias laboriosam aliquid sint fugiat?
+              Voluptas, tempora voluptate!
+            </p>
+          </div>
+          <div className="w-1/2">
+            <p>
+              Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+              Similique maiores, provident voluptas vero tempore quia nisi iusto
+              eaque nam id dicta sequi? Omnis autem cumque, facere nesciunt
+              asperiores deserunt quod?
+            </p>
+          </div>
+        </div>
       </section>
     </main>
   );
