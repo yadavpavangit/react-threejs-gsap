@@ -28,11 +28,8 @@ function App() {
 
   return (
     <main className="relative">
-      <button
-        className="cursor-pointer bg-red-500 px-5 py-3 relative z-50"
-        onClick={handleSound}
-      >
-        <span className="w-[0.4rem] h-[0.4rem] bg-amber-50 rounded-full fixed bottom-20 right-10"></span>
+      <button className="cursor-pointer relative z-50" onClick={handleSound}>
+        <span className="w-[0.4rem] h-[0.4rem] bg-amber-50 rounded-full fixed bottom-30 right-10"></span>
       </button>
       <div className="images fixed h-full w-full top-0 left-0 ">
         <img id="tomorrowland" src="/images/tommorowland.png" alt="" />
