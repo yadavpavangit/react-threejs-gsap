@@ -1,6 +1,7 @@
 import "./index.css";
 import Camera from "./components/Camera";
 import { Canvas } from "@react-three/fiber";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -60,16 +61,16 @@ function App() {
             <i className="ri-menu-3-line"></i>
           </div>
         </nav>
-        <div className="middle flex">
-          <div className="left w-1/2 flex items-center justify-end py-[5rem]">
-            <h1 className="text-9xl text-end font-bold leading-28">
+        <div className="middle flex px-10 md:px-0">
+          <div className="left w-1/2 flex items-center justify-start sm:justify-end py-[5rem]">
+            <h1 className="text-2xl md:text-9xl text-end font-bold md:leading-28">
               WE <br /> Make <br /> Good <br />
               Shit
             </h1>
           </div>
           <div className="right w-1/2"></div>
         </div>
-        <div className="bottom flex">
+        <div className="bottom flex px-10 md:px-0">
           <div className="left w-1/2"></div>
           <div className="right w-1/2 flex items-center justify-start py-[5rem]">
             <p className="font-normal leading-5.5">
@@ -80,12 +81,12 @@ function App() {
           </div>
         </div>
 
-        <div className="first-line absolute w-140 h-px bg-red-500 rotate-45 -translate-y-92 -translate-x-20"></div>
-        <div className="absolute w-40 h-px bg-red-600 -rotate-45 top-72 right-44"></div>
+        <div className="first-line hidden md:flex absolute w-140 h-px bg-red-500 rotate-45 -translate-y-92 -translate-x-20"></div>
+        <div className="absolute w-40 h-px bg-red-600 -rotate-45 md:top-72 top-104 right-0 md:right-14 lg:right-44"></div>
       </section>
 
       <section id="section-2">
-        <div className="titles flex flex-col pl-36 py-26">
+        <div className="titles flex flex-col px-8 sm:px-9 md:px-25 lg:36 py-26">
           <div img-title="tomorrowland" className="title">
             <small>2020 - ONGOING</small>
             <h1>Tomorrowland</h1>
@@ -116,9 +117,9 @@ function App() {
           </div>
         </div>
       </section>
-      <section id="section-3" className="border border-red-700 pt-40 px-36">
-        <div className="top w-full h-112 flex">
-          <div className="left w-full">
+      <section id="section-3" className="w-full pt-40 md:px-36 ">
+        <div className="top w-full h-112">
+          <div className="left w-full flex flex-col items-center md:items-start text-center md:text-left">
             <span className="uppercase text-sm font-semibold text-gray-400 tracking-widest">
               This is how we do.
             </span>
@@ -131,8 +132,8 @@ function App() {
         </div>
       </section>
 
-      <section id="section-4" className=" w-full flex">
-        <div className="w-1/2 border border-green-500"></div>
+      <section id="section-4" className="w-full flex md:px-36">
+        <div className="w-1/2 md:flex hidden"></div>
         <div className="w-1/2 right flex text-gray-300">
           <div className="w-1/2">
             <p>
@@ -151,6 +152,7 @@ function App() {
           </div>
         </div>
       </section>
+      <Footer />
     </main>
   );
 }
