@@ -7,12 +7,31 @@ import bgSound from "/audio/background.mp3";
 
 function App() {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMenuToggle, setIsMenuToggle] = useState(false);
   const audioRef = useRef(null);
+
+  // TOGGLE NAVBAR
+  const handleMenuToggle = () => {
+    setIsMenuToggle(!isMenuToggle);
+  };
   useEffect(() => {
     audioRef.current = new Audio(bgSound);
     audioRef.current.loop = true;
-    audioRef.current.volume = 0.7;
+    audioRef.current.volume = 0.05;
   }, []);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        audioRef.current.pause();
+        audioRef.currentTime = 0;
+        setIsPlaying(false);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, [audioRef]);
 
   const handleSound = () => {
     if (!audioRef.current) return;
@@ -24,19 +43,36 @@ function App() {
       audioRef.current.play();
       setIsPlaying(true);
     }
+    setIsPlaying(!isPlaying);
   };
 
   return (
     <main className="relative">
+      {/* AUDIO PLAY PAUSE BUTTON  */}
       <button
-        className="cursor-pointer px-2 py-2 fixed bottom-26 right-10 z-20"
+        className="cursor-pointer px-2 py-2 fixed bottom-26 right-10 z-50"
         onClick={handleSound}
       >
-        <span className="rounded-full text-amber-50 text-[10px]">
-          <i class="ri-circle-fill"></i>
-        </span>
+        <div className="relative flex items-center justify-center">
+          {/* Main dot */}
+          <span className="w-2 h-2 bg-white rounded-full z-20"></span>
+
+          {/* Ripple rings - shown only when isPlaying is true */}
+          <span
+            className={`absolute w-6 h-6 border-2 border-white rounded-full ${
+              isPlaying ? "animate-ring" : "hidden"
+            }`}
+          ></span>
+
+          <span
+            className={`absolute w-10 h-10 border-2 border-white rounded-full ${
+              isPlaying ? "animate-ring [animation-delay:0.4s]" : "hidden"
+            }`}
+          ></span>
+        </div>
       </button>
 
+      {/* BACKGROUND IMAGES WHEN HOVER ON TITLES */}
       <div className="images fixed h-full w-full top-0 left-0 ">
         <img id="tomorrowland" src="/images/tommorowland.png" alt="" />
         <img id="navy-pier" src="/images/navy-pier.png" alt="" />
@@ -62,6 +98,7 @@ function App() {
 
       <section id="section-1" className="relative">
         <nav className="flex justify-between items-center px-6 pt-16 pb-6">
+          {/* SVG */}
           <div className="nav-elem">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -85,11 +122,51 @@ function App() {
               <path d="M30.4351,61.1758h-10.4155L0,116.838H10.3479L30.4351,61.1758Z"></path>
             </svg>
           </div>
+
           <div className="nav-elem">
             <i className="ri-arrow-right-s-line text-red-500"></i> Our Show reel
           </div>
+          {/* HEADER */}
           <div className="nav-elem">
-            <i className="ri-menu-3-line"></i>
+            <i
+              className={`${isMenuToggle ? "hidden" : "ri-menu-3-line"}`}
+              onClick={handleMenuToggle}
+            ></i>
+
+            <nav
+              className={`
+    fixed top-0 left-0 w-full h-full z-51
+    bg-black/60 backdrop-blur-xl backdrop-saturate-150
+    transition-all duration-500 ease-in-out
+    ${isMenuToggle ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-full pointer-events-none"}
+  `}
+            >
+              <i
+                className="ri-close-line absolute top-12 right-4 text-3xl text-white cursor-pointer"
+                onClick={handleMenuToggle}
+              ></i>
+
+              <ul className="flex flex-col gap-6 items-start pl-15 md:pl-20 mt-24 text-3xl">
+                {["0१ Home", "0२ About", "0३ Services", "0४ Contact"].map(
+                  (item, i) => (
+                    <li
+                      key={i}
+                      className={`text-gray-400/50 hover:text-white font-light hover:font-medium cursor-pointer
+          transform transition-all duration-500 ease-out
+          ${
+            isMenuToggle
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-5"
+          }
+        `}
+                      style={{ transitionDelay: `${i * 150}ms` }}
+                    >
+                      {item}
+                    </li>
+                  ),
+                )}
+              </ul>
+            </nav>
           </div>
         </nav>
         <div className="middle flex px-10 md:px-0">
@@ -185,6 +262,10 @@ function App() {
       </section>
       <Footer />
     </main>
+    // <>
+    //   <button onClick={handleMenuToggle}>🧱</button>
+    //   {isMenuToggle && <Navbar setIsMenuToggle={setIsMenuToggle} />}
+    // </>
   );
 }
 

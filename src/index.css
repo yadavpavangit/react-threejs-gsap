@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .animate-ring {
+    animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
 html,
 body,
 #root {
@@ -200,6 +220,23 @@ main:has(#section-2 .title[img-title="opera"]:hover) .images #opera {
   }
 }
 
+@media (max-width: 505px) {
+  #section-2 {
+    .titles {
+      .title {
+        align-items: center;
+        text-align: center;
+        padding-block: 1.5rem;
+        margin-block: 0.1rem;
+
+        h1 {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}
+
 /* 425px */
 @media (max-width: 425px) {
   #section-2 {
@@ -241,14 +278,14 @@ main:has(#section-2 .title[img-title="opera"]:hover) .images #opera {
     .titles {
       .title {
         align-items: center;
-        justify-content: center;
+        justify-content: start;
         text-align: center;
 
         h1 {
           font-size: 1rem;
         }
         small {
-          font-size: 0.5rem;
+          font-size: 0.2rem;
         }
       }
     }
