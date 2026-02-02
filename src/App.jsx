@@ -147,11 +147,10 @@ function App() {
               ></i>
 
               <ul className="flex flex-col gap-6 items-start pl-15 md:pl-20 mt-24 text-3xl">
-                {["0१ Home", "0२ About", "0३ Services", "0४ Contact"].map(
-                  (item, i) => (
-                    <li
-                      key={i}
-                      className={`text-gray-400/50 hover:text-white font-light hover:font-medium cursor-pointer
+                {["Home"].map((item, i) => (
+                  <li
+                    key={i}
+                    className={`text-gray-400/50 hover:text-white font-light hover:font-medium cursor-pointer
           transform transition-all duration-500 ease-out
           ${
             isMenuToggle
@@ -159,12 +158,11 @@ function App() {
               : "opacity-0 translate-y-5"
           }
         `}
-                      style={{ transitionDelay: `${i * 150}ms` }}
-                    >
-                      {item}
-                    </li>
-                  ),
-                )}
+                    style={{ transitionDelay: `${i * 150}ms` }}
+                  >
+                    {item}
+                  </li>
+                ))}
               </ul>
             </nav>
           </div>
